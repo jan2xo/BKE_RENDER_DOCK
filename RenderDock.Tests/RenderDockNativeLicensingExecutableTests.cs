@@ -528,7 +528,7 @@ public sealed class RenderDockNativeLicensingExecutableTests
         Assert.True(root.GetProperty("NotificationBellAttached").GetBoolean());
         Assert.Equal("BKE_RenderDock", root.GetProperty("FormName").GetString());
         Assert.Equal("bke-render-dock", root.GetProperty("ProductId").GetString());
-        Assert.Equal("1.0.3", root.GetProperty("Version").GetString());
+        Assert.Equal("1.0.4", root.GetProperty("Version").GetString());
         Assert.Equal(expectedMode, root.GetProperty("ActivationMode").GetString());
         Assert.Equal(expectedCredential, root.GetProperty("CredentialUsed").GetString());
         Assert.False(string.IsNullOrWhiteSpace(root.GetProperty("LeaseId").GetString()));
@@ -619,7 +619,7 @@ const commercialEnvelope = await signer.issue({
   product_id: 'bke-render-dock',
   installation_id: 'inst-rd-ts-device-0001',
   device_id: 'dev-rd-ts-machine-0001',
-  version: '1.0.3',
+  version: '1.0.4',
   issuer: 'BKE Digital Solutions',
   issued_at: issuedAtDate.toISOString(),
   not_before: issuedAtDate.toISOString(),
@@ -671,7 +671,7 @@ fs.writeFileSync(outFile, JSON.stringify({
     accountId: 'acct-rd-ts-001',
     userId: 'usr-rd-ts-001',
     productId: 'bke-render-dock',
-    version: '1.0.3',
+    version: '1.0.4',
     agentSessionId: 'sess-rd-ts-001',
     installationId: 'inst-rd-ts-device-0001',
     deviceId: 'dev-rd-ts-machine-0001',

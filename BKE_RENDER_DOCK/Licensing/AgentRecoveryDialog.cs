@@ -7,7 +7,7 @@ namespace BKE_MediaTools.Licensing;
 
 internal sealed class AgentRecoveryDialog : Form
 {
-    private const string RecoveryUrl = "https://jl-bke.com/licensing-agent";
+    private const string RecoveryUrl = "https://bkedigitalsolutions.com/bke";
 
     private AgentRecoveryDialog()
     {
@@ -19,10 +19,10 @@ internal sealed class AgentRecoveryDialog : Form
         ClientSize = new Size(480, 190);
 
         var title = new Label { Text = "Licensing Agent unavailable", AutoSize = true, Font = new Font(Font, FontStyle.Bold), Location = new Point(24, 22) };
-        var body = new Label { Text = "The Licensing Agent is not running or could not be reached.\n\nInstall or repair the Licensing Agent, then reopen Render Dock.", AutoSize = true, Location = new Point(24, 58) };
-        var download = new Button { Text = "Download Licensing Agent", AutoSize = true, Location = new Point(24, 132) };
+        var body = new Label { Text = "The Licensing Agent is not running or could not be reached.\n\nInstall or repair BKE, then reopen Render Dock.", AutoSize = true, Location = new Point(24, 58) };
+        var download = new Button { Text = "Get BKE", AutoSize = true, Location = new Point(24, 132) };
         var close = new Button { Text = "Close", AutoSize = true, DialogResult = DialogResult.Cancel, Location = new Point(310, 132) };
-        download.Click += (_, _) => { if (OpenRecoveryPage()) Close(); else MessageBox.Show("Could not open the Licensing Agent download page automatically.\n\nVisit:\nhttps://jl-bke.com/licensing-agent", "Licensing Agent unavailable", MessageBoxButtons.OK, MessageBoxIcon.Information); };
+        download.Click += (_, _) => { if (OpenRecoveryPage()) Close(); else MessageBox.Show("Could not open the BKE download page automatically.\n\nVisit:\n" + RecoveryUrl, "Licensing Agent unavailable", MessageBoxButtons.OK, MessageBoxIcon.Information); };
         CancelButton = close;
         Controls.AddRange(new Control[] { title, body, download, close });
     }

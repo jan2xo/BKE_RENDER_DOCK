@@ -36,6 +36,25 @@ public sealed class LicensingRecoveryContractTests
         Assert.True(broadcast >= 0 && fallback > broadcast && authorize > fallback);
     }
 
+    [Fact]
+    public void RecoveryUsesCanonicalBkeDownloadPageAndNoProductSourceUsesRetiredDomain()
+    {
+        var productDirectory = Path.Combine(RepositoryRoot, "BKE_RENDER_DOCK");
+        var dialog = File.ReadAllText(Path.Combine(
+            productDirectory, "Licensing", "AgentRecoveryDialog.cs"));
+
+        Assert.Contains("RecoveryUrl = \"https://bkedigitalsolutions.com/bke\"", dialog, StringComparison.Ordinal);
+
+        var separator = Path.DirectorySeparatorChar;
+        var sources = Directory.EnumerateFiles(productDirectory, "*.cs", SearchOption.AllDirectories)
+            .Where(path => !path.Contains($"{separator}obj{separator}", StringComparison.Ordinal) &&
+                           !path.Contains($"{separator}bin{separator}", StringComparison.Ordinal))
+            .ToArray();
+        Assert.NotEmpty(sources);
+        Assert.All(sources, path => Assert.DoesNotContain(
+            "jl-bke.com", File.ReadAllText(path), StringComparison.OrdinalIgnoreCase));
+    }
+
     private static string FindRepositoryRoot()
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);

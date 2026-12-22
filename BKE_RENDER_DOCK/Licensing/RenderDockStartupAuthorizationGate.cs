@@ -12,7 +12,7 @@ internal static class RenderDockStartupAuthorizationGate
     internal const string CanonicalProductId = "bke-render-dock";
     internal const string CanonicalDisplayName = "Render Dock";
     internal const string CanonicalEntryPoint = "RENDER DOCK.exe";
-    internal const string CanonicalVersion = "1.0.3";
+    internal const string CanonicalVersion = "1.0.4";
     internal const string CanonicalIssuer = "BKE Digital Solutions";
     internal const string CanonicalAccountAudience = "bke-licensing-agent";
     internal const string CanonicalRequiredAction = "OPEN";

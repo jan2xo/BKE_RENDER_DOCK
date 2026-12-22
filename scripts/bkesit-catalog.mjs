@@ -114,7 +114,7 @@ async function readJsonAtSha(path, sha) {
   return JSON.parse(Buffer.from(obj.content.replace(/\s/g, ""), "base64").toString("utf8"));
 }
 export async function main(args = process.argv.slice(2)) {
-  if (args.length !== 2 || args[0] !== "--tag") throw new Error("Usage: node scripts/bkesit-catalog.mjs --tag v1.0.3");
+  if (args.length !== 2 || args[0] !== "--tag") throw new Error("Usage: node scripts/bkesit-catalog.mjs --tag v1.0.4");
   const tag = args[1];
   versionFromTag(tag);
   const reference = await resolveTag(tag);

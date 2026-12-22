@@ -48,7 +48,7 @@ The old unauthenticated global HTTP `grace:true` startup override is **removed f
 
 A separate, **nonshippable** Render Dock certification build sets `BkeStartupGateCertification=true` at compile time. That build asks `BkeStandaloneStartupGateClient` **before** attempting enterprise redemption, notifications, commercial key activation, FFmpeg or application UI. The SDK uses the Agent's Windows named pipe `bke.standalone-startup.v1`; it rejects a spoofed local server by checking the OS-observed process, its installed protected runtime path and SYSTEM identity. The product never transmits a PID, product ID, user SID, key, activation mode or executable path as authority.
 
-When the Agent or signed installed policy is absent, invalid, unreachable, or denies, the preproduction executable **exits with code 84** without entering the UI and without falling back to enterprise or key-only paths. Ordinary 1.0.3 packaging still has this conditional **process-bound** feature disabled, but no longer contains the unsigned legacy grace bypass: authenticated Air Stack redemption or the canonical signed-key SDK is required. **This is source-only/negative acceptance**, not a validated installed-Agent success or production anti-bypass claim. A genuine installed DS signed activation policy, real Agent runtime composition, enterprise-mode policy reconciliation, and signed release/install provenance remain separate certification gates. Do not publish the strict certification variant to customers.
+When the Agent or signed installed policy is absent, invalid, unreachable, or denies, the preproduction executable **exits with code 84** without entering the UI and without falling back to enterprise or key-only paths. Ordinary 1.0.4 packaging still has this conditional **process-bound** feature disabled, but no longer contains the unsigned legacy grace bypass: authenticated Air Stack redemption or the canonical signed-key SDK is required. **This is source-only/negative acceptance**, not a validated installed-Agent success or production anti-bypass claim. A genuine installed DS signed activation policy, real Agent runtime composition, enterprise-mode policy reconciliation, and signed release/install provenance remain separate certification gates. Do not publish the strict certification variant to customers.
 
 This product consumes the SDK built from exact merged source `e34431f5400aab00e87549b8aae8dedc3104f4bb` (unreleased 2.0.2); the Agent Host process trust contract is pinned to source `1bf1a6f7048918f6a19265f94f687d750bb01931` for this verification. Production is locked.
 
@@ -76,7 +76,7 @@ For `UpdateAvailable`, Render Dock currently shows informational product UI only
 
 ## What’s in this build
 
-- **Version:** 1.0.3
+- **Version:** 1.0.4
 - **Runtime:** .NET 10, self-contained Windows x64 release
 - **Output root:** `D:\BKE_RENDER_DOCK` with fallback to `C:\BKE_RENDER_DOCK`
 - **On-demand Admin (UAC):** if Windows blocks folder creation, the app may relaunch as Administrator for that product operation
@@ -119,7 +119,7 @@ The generated NuGet files live under `packages/` and are ignored by Git. Render 
 
 - display name: `Render Dock`
 - product ID: `bke-render-dock`
-- current version: `1.0.3`
+- current version: `1.0.4`
 - entry point: `RENDER DOCK.exe`
 - platform: `windows`
 - architecture: `x64`

@@ -6,7 +6,7 @@ import {
 } from "./bkesit-catalog.mjs";
 
 const SHA = "a".repeat(40);
-const version = "1.0.3";
+const version = "1.0.4";
 const names = [
   "Render-Dock-" + version + "-Windows-x64.exe",
   "Render-Dock-" + version + "-Windows-x64.update.zip",
@@ -21,7 +21,7 @@ function fixture() {
     image: { type: "file", sha: "b".repeat(40), size: 1024 },
     release: { tag_name: "v" + version, draft: false, prerelease: false, assets: names.map((name) => ({
       name, size: 1200, digest: "sha256:" + "c".repeat(64),
-      browser_download_url: "https://github.com/" + SOURCE_REPOSITORY + "/releases/download/v1.0.3/" + encodeURIComponent(name),
+      browser_download_url: "https://github.com/" + SOURCE_REPOSITORY + "/releases/download/v1.0.4/" + encodeURIComponent(name),
     })) },
   };
 }
@@ -33,11 +33,11 @@ test("accept exact stable provenance and construct BKESIT URLs without uploading
   assert.equal(output.distribution.repository, CATALOG_REPOSITORY);
   assert.equal(output.distribution.publicationState, "PENDING");
   assert.equal(output.distribution.assets.length, 5);
-  assert.match(output.distribution.assets[0].targetUrl, /BKESITSolutions\/Software-Catalogs\/releases\/download\/bke-render-dock-v1\.0\.3/);
+  assert.match(output.distribution.assets[0].targetUrl, /BKESITSolutions\/Software-Catalogs\/releases\/download\/bke-render-dock-v1\.0\.4/);
   assert.match(output.image.url, new RegExp(IMAGE_TARGET_NAME));
 });
 test("reject unstable or malicious release tags", () => {
-  for (const tag of ["v1.0.3-pre", "refs/heads/main", "../v1.0.3", "v1.0.3;exit", "v1.0.3.4"]) {
+  for (const tag of ["v1.0.4-pre", "refs/heads/main", "../v1.0.4", "v1.0.4;exit", "v1.0.4.4"]) {
     assert.throws(() => versionFromTag(tag));
   }
 });

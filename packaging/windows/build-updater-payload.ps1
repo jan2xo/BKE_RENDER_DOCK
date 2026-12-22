@@ -3,7 +3,7 @@ param(
     [string]$PublishDirectory,
     [string]$OutputDirectory,
     [string]$ProductId = 'bke-render-dock',
-    [string]$Version = '1.0.3',
+    [string]$Version = '1.0.4',
     [string]$EntryPoint = 'RENDER DOCK.exe'
 )
 
