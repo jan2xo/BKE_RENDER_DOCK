@@ -141,7 +141,7 @@ foreach ($policy in @(Get-ChildItem -LiteralPath $policiesDir -Filter '*.json' -
     $envelope = Get-Content -LiteralPath $policy.FullName -Raw | ConvertFrom-Json
     $signed = $envelope.payload | ConvertFrom-Json
     if ($signed.product_id -ceq 'bke-render-dock' -and
-        $signed.version -ceq '1.0.3' -and
+        $signed.version -ceq '1.0.4' -and
         $signed.activation_mode -ceq $ExpectedActivationMode -and
         $signed.image_sha256 -ceq $actual -and
         $signed.allowed_user_sid -ceq $sid -and
@@ -181,7 +181,7 @@ try {
   $pythonArgs = @(
     '-3','-B',$verifier,'--db',$ledger,'--pid',[string]$processId,
     '--started-ticks',[string]$startedTicks,'--sid',$sid,
-    '--sha256',$actual,'--product','bke-render-dock','--version','1.0.3',
+    '--sha256',$actual,'--product','bke-render-dock','--version','1.0.4',
     '--installation-id',$expectedInstallationId,
     '--signed-activation-mode',$ExpectedActivationMode,
     '--expected-credential',$ExpectedCredential

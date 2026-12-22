@@ -27,7 +27,7 @@ def main():
         conn.execute("""
             INSERT INTO startup_grants VALUES (?,?,?,?,?,?,?,?,?)
         """, (31415, 638986123456789012, "S-1-5-21-111-222-333-1001",
-              "bke-render-dock", "1.0.3",
+              "bke-render-dock", "1.0.4",
               "00000000-0000-0000-0000-000000000001",
               "a"*64, "LICENSE_KEY", "2026-11-13T00:00:00.000Z"))
         conn.commit()
@@ -37,7 +37,7 @@ def main():
             "--pid", "31415", "--started-ticks", "638986123456789012",
             "--sid", "S-1-5-21-111-222-333-1001",
             "--sha256", "a"*64, "--product", "bke-render-dock",
-            "--version", "1.0.3",
+            "--version", "1.0.4",
             "--installation-id", "00000000-0000-0000-0000-000000000001",
             "--signed-activation-mode", "LICENSE_KEY",
             "--expected-credential", "LICENSE_KEY"
@@ -62,7 +62,7 @@ def main():
         run(replace("--sid","S-1-5-21-999-222-333-1001"), False, "different Windows user SID")
         run(replace("--sha256","b"*64), False, "different installed EXE hash")
         run(replace("--product","other-product"), False, "different product")
-        run(replace("--version","1.0.4"), False, "different version")
+        run(replace("--version","1.0.3"), False, "different version")
         run(replace("--installation-id",
                     "00000000-0000-0000-0000-000000000002"),
             False, "different signed-policy installation ID")
